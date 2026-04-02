@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sierra Fire Supply — Premium Firewood & Fatwood | El Paso, TX</title>
+  <meta name="description" content="Premium fatwood, oak, mesquite, cedar and walnut. Based in El Paso TX. Order from 1 pallet to full 53-ft trailers. U.S. LLC — no border hassle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0d0d0d;
+      --off-black: #141414;
+      --dark:    #1c1c1c;
+      --orange:  #ff5c1a;
+      --orange2: #ff7a3d;
+      --yellow:  #ffb800;
+      --green:   #00c27a;
+      --white:   #ffffff;
+      --off-white: #f5f5f3;
+      --gray-100: #f0efed;
+      --gray-200: #e2e1de;
+      --gray-400: #a0a09c;
+      --gray-600: #5a5a56;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius: 6px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--off-white); color: var(--black); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4%;
+      background: rgba(13,13,13,0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo { font-family: var(--font-display); font-size: 1.25rem; color: var(--white); text-decoration: none; }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: .82rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { background: var(--orange) !important; color: var(--white) !important; padding: .55rem 1.25rem; border-radius: var(--radius); transition: background .2s !important; }
+    .nav-cta:hover { background: var(--orange2) !important; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; background: var(--black);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden; padding-top: 68px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=1800&q=85') center/cover no-repeat;
+      opacity: .22;
+    }
+    .hero-glow {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255,92,26,.28) 0%, rgba(255,184,0,.1) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 5rem 4%;
+      display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      border: 1px solid rgba(255,92,26,.5); background: rgba(255,92,26,.1);
+      color: var(--orange2); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 999px; margin-bottom: 1.8rem;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-pill-dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5.2rem); line-height: 1.0;
+      color: var(--white); letter-spacing: -.02em; margin-bottom: 1.5rem;
+      animation: fadeUp .7s .12s ease both;
+    }
+    .hero-h1 .acc1 { color: var(--orange); }
+    .hero-h1 .acc2 { color: var(--yellow); }
+    .hero-sub {
+      font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,.58);
+      font-weight: 300; max-width: 520px; margin-bottom: 2.5rem;
+      animation: fadeUp .7s .24s ease both;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .36s ease both; }
+    .btn-orange {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--orange); color: var(--white);
+      padding: .9rem 1.8rem; border-radius: var(--radius);
+      font-size: .88rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .btn-orange:hover { background: var(--orange2); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center;
+      background: transparent; color: var(--white);
+      padding: .9rem 1.8rem; border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.2);
+      font-size: .88rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .btn-ghost:hover { border-color: var(--orange); background: rgba(255,92,26,.08); transform: translateY(-2px); }
+    .hero-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 2rem; backdrop-filter: blur(8px);
+      animation: fadeUp .7s .45s ease both;
+    }
+    .hero-card-title { font-family: var(--font-display); font-size: .9rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1.5rem; }
+    .hstat { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .hstat:last-child { border-bottom: none; padding-bottom: 0; }
+    .hstat-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hstat-icon.o { background: rgba(255,92,26,.15); }
+    .hstat-icon.y { background: rgba(255,184,0,.15); }
+    .hstat-icon.g { background: rgba(0,194,122,.15); }
+    .hstat-icon.w { background: rgba(255,255,255,.08); }
+    .hstat-icon svg { width: 20px; height: 20px; }
+    .hstat-val { font-family: var(--font-display); font-size: 1.2rem; color: var(--white); line-height: 1; }
+    .hstat-lbl { font-size: .76rem; color: rgba(255,255,255,.4); margin-top: .15rem; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* TRUST */
+    #trust { background: var(--orange); padding: .9rem 4%; display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: .55rem; color: var(--white); font-size: .8rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .trust-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* SECTIONS */
+    .section { padding: 7rem 4%; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .tag { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin-bottom: .9rem; }
+    .h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.08; letter-spacing: -.02em; color: var(--black); margin-bottom: 1rem; }
+    .h2w { color: var(--white); }
+    .lead { font-size: 1.05rem; line-height: 1.75; color: var(--gray-600); font-weight: 300; max-width: 580px; }
+    .leadw { color: rgba(255,255,255,.5); }
+
+    /* LOCATIONS */
+    #locations { background: var(--black); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+    .loc-card {
+      border-radius: 10px; border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03); padding: 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color .2s, background .2s;
+    }
+    .loc-card:hover { border-color: rgba(255,92,26,.4); background: rgba(255,92,26,.04); }
+    .loc-flag { font-size: 2rem; }
+    .loc-card h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--white); }
+    .loc-card p { font-size: .9rem; color: rgba(255,255,255,.45); line-height: 1.65; font-weight: 300; }
+    .loc-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(0,194,122,.12); border: 1px solid rgba(0,194,122,.3);
+      color: var(--green); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: .3rem .8rem; border-radius: 999px; width: fit-content;
+    }
+    .loc-badge::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; }
+
+    /* WHY */
+    #why { background: var(--off-white); }
+    .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 4rem; }
+    .why-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .why-card {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.4rem; background: var(--white);
+      border: 1px solid var(--gray-200); border-radius: var(--radius);
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .why-card:hover { border-color: var(--orange); transform: translateX(4px); box-shadow: -4px 0 0 var(--orange); }
+    .why-icon { width: 42px; height: 42px; border-radius: 8px; background: rgba(255,92,26,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .why-icon svg { width: 20px; height: 20px; }
+    .why-card h3 { font-size: .95rem; font-weight: 600; color: var(--black); margin-bottom: .3rem; }
+    .why-card p { font-size: .85rem; color: var(--gray-600); line-height: 1.6; font-weight: 300; }
+    .why-img { position: relative; border-radius: 10px; overflow: hidden; height: 520px; }
+    .why-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.9); }
+    .why-img-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      background: rgba(13,13,13,.92); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px; padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .wib-num { font-family: var(--font-display); font-size: 2rem; color: var(--orange); line-height: 1; }
+    .wib-text { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.4; }
+    .wib-text strong { color: var(--white); display: block; font-weight: 500; }
+
+    /* ORDER SIZES */
+    #order-sizes { background: var(--black); }
+    .sizes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .size-card {
+      border-radius: 10px; padding: 2rem;
+      border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02);
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+    .size-card:hover { border-color: var(--orange); background: rgba(255,92,26,.05); transform: translateY(-4px); }
+    .size-card.feat { border-color: var(--orange); background: rgba(255,92,26,.08); position: relative; }
+    .size-feat-tag {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: var(--white);
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .3rem .9rem; border-radius: 999px;
+    }
+    .size-icon { font-size: 2.4rem; margin-bottom: 1.2rem; }
+    .size-title { font-family: var(--font-display); font-size: 1.3rem; color: var(--white); margin-bottom: .5rem; }
+    .size-desc { font-size: .88rem; color: rgba(255,255,255,.45); line-height: 1.65; font-weight: 300; margin-bottom: 1.2rem; }
+    .size-detail { font-size: .8rem; color: rgba(255,255,255,.3); line-height: 1.6; }
+    .size-detail strong { color: rgba(255,255,255,.6); font-weight: 500; }
+
+    /* PRODUCTS */
+    #products { background: var(--off-white); }
+    .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 1.25rem; }
+    .product-card {
+      background: var(--white); border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--gray-200);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,.1); border-color: var(--orange); }
+    .product-img { height: 175px; overflow: hidden; background: #111; position: relative; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; filter: brightness(.85); }
+    .product-card:hover .product-img img { transform: scale(1.07); }
+    .product-badge {
+      position: absolute; top: .7rem; left: .7rem;
+      background: var(--orange); color: var(--white);
+      font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      padding: .25rem .65rem; border-radius: 4px;
+    }
+    .product-body { padding: 1.25rem; }
+    .product-name { font-family: var(--font-display); font-size: 1.15rem; color: var(--black); margin-bottom: .4rem; }
+    .product-desc { font-size: .82rem; color: var(--gray-600); line-height: 1.6; margin-bottom: .9rem; font-weight: 300; }
+    .product-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .ptag { background: var(--gray-100); color: var(--gray-600); font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: .22rem .55rem; border-radius: 4px; }
+
+    /* VIDEO */
+    #video { background: var(--dark); }
+    .video-header { text-align: center; max-width: 580px; margin: 0 auto 3.5rem; }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .video-slot {
+      border-radius: 10px; overflow: hidden;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      aspect-ratio: 16/9;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .video-slot:hover { border-color: rgba(255,92,26,.5); background: rgba(255,92,26,.05); }
+    .video-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; text-align: center; }
+    .vplay {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--orange); display: flex; align-items: center; justify-content: center;
+      transition: transform .2s, background .2s;
+    }
+    .video-slot:hover .vplay { transform: scale(1.1); background: var(--orange2); }
+    .vplay svg { width: 22px; height: 22px; margin-left: 3px; }
+    .vslot-title { font-family: var(--font-display); font-size: 1rem; color: var(--white); }
+    .vslot-sub { font-size: .8rem; color: rgba(255,255,255,.35); }
+    .vslot-label {
+      position: absolute; top: .8rem; left: .8rem;
+      background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.6); font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: .25rem .65rem; border-radius: 4px;
+    }
+    .video-note { text-align: center; margin-top: 2rem; font-size: .82rem; color: rgba(255,255,255,.25); }
+
+    /* HOW */
+    #how { background: var(--off-white); }
+    .how-header { text-align: center; max-width: 520px; margin: 0 auto 4rem; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; position: relative; }
+    .steps::before {
+      content:''; position: absolute;
+      top: 26px; left: calc(16.66% + 1.5rem); right: calc(16.66% + 1.5rem);
+      height: 2px; background: linear-gradient(to right, var(--orange), var(--yellow), var(--orange)); opacity: .25;
+    }
+    .step { text-align: center; padding: 2rem 1.5rem; }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--orange); color: var(--white);
+      font-family: var(--font-display); font-size: 1.3rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem; position: relative; z-index: 1;
+    }
+    .step h3 { font-family: var(--font-display); font-size: 1.1rem; color: var(--black); margin-bottom: .5rem; }
+    .step p { font-size: .88rem; color: var(--gray-600); line-height: 1.65; font-weight: 300; }
+
+    /* ABOUT */
+    #about { background: var(--black); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-body { font-size: .98rem; color: rgba(255,255,255,.5); line-height: 1.8; font-weight: 300; margin-bottom: 1.2rem; }
+    .about-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+    .chip { border: 1px solid rgba(255,92,26,.4); color: var(--orange2); font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; padding: .38rem .9rem; border-radius: 999px; }
+    .about-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .75rem; height: 440px; }
+    .mosaic-img { border-radius: 8px; overflow: hidden; }
+    .mosaic-img:first-child { grid-row: span 2; }
+    .mosaic-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.78) saturate(1.1); transition: transform .4s; }
+    .mosaic-img:hover img { transform: scale(1.04); }
+
+    /* CONTACT */
+    #contact { background: var(--off-white); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+    .contact-intro h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--black); margin-bottom: .9rem; }
+    .contact-intro p { font-size: .92rem; color: var(--gray-600); line-height: 1.75; font-weight: 300; margin-bottom: 2rem; }
+    .cdet { display: flex; align-items: flex-start; gap: .85rem; margin-bottom: 1.25rem; }
+    .cdet-icon { width: 38px; height: 38px; border-radius: 8px; background: rgba(255,92,26,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cdet-icon svg { width: 18px; height: 18px; }
+    .cdet-text { font-size: .88rem; color: var(--black); }
+    .cdet-text strong { display: block; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); margin-bottom: .15rem; }
+    .cform-box { background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; padding: 2.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { margin-bottom: 1.1rem; }
+    .fg label { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-600); margin-bottom: .45rem; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: .82rem 1rem;
+      border: 1px solid var(--gray-200); border-radius: var(--radius);
+      background: var(--off-white); font-family: var(--font-body); font-size: .9rem; color: var(--black);
+      outline: none; transition: border-color .2s, background .2s; appearance: none;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--orange); background: var(--white); }
+    .fg textarea { height: 110px; resize: vertical; }
+    .form-btn {
+      width: 100%; padding: 1rem;
+      background: var(--orange); color: var(--white); border: none; border-radius: var(--radius);
+      font-family: var(--font-body); font-size: .9rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s, transform .2s; margin-top: .4rem;
+    }
+    .form-btn:hover { background: var(--orange2); transform: translateY(-2px); }
+    .form-footnote { font-size: .75rem; color: var(--gray-400); text-align: center; margin-top: .75rem; }
+    .form-success { display: none; text-align: center; padding: 2.5rem 1rem; }
+    .form-success .ck { width: 52px; height: 52px; background: #e6f9f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .form-success h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--black); margin-bottom: .4rem; }
+    .form-success p { font-size: .88rem; color: var(--gray-600); }
+
+    /* FOOTER */
+    footer { background: var(--off-black); padding: 2.5rem 4%; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); text-decoration: none; }
+    .footer-logo span { color: var(--orange); }
+    .footer-links { display: flex; gap: 1.8rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,.3); text-decoration: none; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; transition: color .2s; }
+    .footer-links a:hover { color: var(--orange2); }
+    .footer-copy { font-size: .75rem; color: rgba(255,255,255,.18); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .why-layout, .about-grid { grid-template-columns: 1fr; }
+      .why-img { height: 320px; }
+      .about-mosaic { display: none; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .loc-grid, .sizes-grid { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 68px; left: 0; right: 0; background: rgba(13,13,13,.98); padding: 2rem 4%; gap: 1.5rem; }
+      .hamburger { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      #trust { gap: 1rem; justify-content: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#hero" class="logo">Sierra<span>Fire</span> Supply</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#video">Videos</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill"><span class="hero-pill-dot"></span> Based in El Paso, TX — Available Now</div>
+      <h1 class="hero-h1">Premium<br><span class="acc1">Firewood</span> &<br><span class="acc2">Fatwood</span> Supply</h1>
+      <p class="hero-sub">Factory-direct fatwood, oak, mesquite, cedar and walnut. Buy from 1 pallet to full trailer loads — all through our U.S. LLC with no border complications.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-orange">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          Request a Quote
+        </a>
+        <a href="#products" class="btn-ghost">See Products</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="hero-card-title">At a glance</p>
+      <div class="hstat">
+        <div class="hstat-icon o"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg></div>
+        <div><div class="hstat-val">El Paso, TX + Chihuahua</div><div class="hstat-lbl">Two-location operation</div></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon y"><svg fill="none" stroke="#ffb800" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+        <div><div class="hstat-val">1 Pallet → 53' Trailer</div><div class="hstat-lbl">Flexible order sizes</div></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon g"><svg fill="none" stroke="#00c27a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div><div class="hstat-val">100% Legal & Permitted</div><div class="hstat-lbl">Full forestry documentation</div></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon w"><svg fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+        <div><div class="hstat-val">5 Wood Species</div><div class="hstat-lbl">Widest selection available</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="trust">
+  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>U.S. LLC — USD Transactions</div>
+  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>All Forest Permits in Order</div>
+  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>Non-Fumigated — 100% Natural</div>
+  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Response Within 24 Hours</div>
+</div>
+
+<section id="locations" class="section">
+  <div class="container">
+    <p class="tag">Our Locations</p>
+    <h2 class="h2 h2w">Two Sides of the Border,<br>One Seamless Operation</h2>
+    <div class="loc-grid reveal">
+      <div class="loc-card">
+        <div class="loc-flag">🇺🇸</div>
+        <div class="loc-badge">U.S. Operations Hub</div>
+        <h3>El Paso, Texas</h3>
+        <p>Our U.S. base handles all domestic sales, invoicing, and deliveries. You buy from a U.S. company, pay in USD, and receive your product on American soil — no import paperwork on your end, ever.</p>
+      </div>
+      <div class="loc-card">
+        <div class="loc-flag">🇲🇽</div>
+        <div class="loc-badge">Production & Sourcing</div>
+        <h3>Chihuahua, Mexico</h3>
+        <p>Our production and sourcing operation is rooted in the Sierra Madre Occidental. We work directly with forest communities, ensuring full SEMARNAT compliance, sustainable harvesting, and consistent quality at the source.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="section">
+  <div class="container">
+    <div class="why-layout">
+      <div>
+        <p class="tag">Why Choose Us</p>
+        <h2 class="h2">The Direct Source.<br>Better Price.<br>More Variety.</h2>
+        <p class="lead" style="margin-bottom:0">No distributors. No middlemen. Just premium wood, full documentation, and a supplier who picks up the phone.</p>
+        <div class="why-cards" style="margin-top:2rem">
+          <div class="why-card reveal">
+            <div class="why-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <div><h3>Competitive Factory-Direct Pricing</h3><p>We cut out the chain — you pay less, and our margins let us stay competitive long-term.</p></div>
+          </div>
+          <div class="why-card reveal">
+            <div class="why-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></div>
+            <div><h3>5 Species Under One Roof</h3><p>Fatwood, oak, mesquite, cedar, and walnut — no need to juggle multiple suppliers.</p></div>
+          </div>
+          <div class="why-card reveal">
+            <div class="why-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+            <div><h3>Zero Border Risk for You</h3><p>We clear customs on both sides. You receive clean, fully permitted product in the USA.</p></div>
+          </div>
+          <div class="why-card reveal">
+            <div class="why-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg></div>
+            <div><h3>Sustainably Harvested</h3><p>Every load ships with full SEMARNAT permits. Never fumigated. Never from illegal logging.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="why-img reveal">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=85" alt="Sierra Madre forest" />
+        <div class="why-img-badge">
+          <div class="wib-num">10+</div>
+          <div class="wib-text"><strong>Years of Operation</strong>Sierra Madre Occidental</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order-sizes" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto">
+      <p class="tag">Flexible Orders</p>
+      <h2 class="h2 h2w">Order What You Need,<br>When You Need It</h2>
+      <p class="lead leadw" style="margin:0 auto">Whether you're testing a new product or restocking a full distribution center — we scale with your business.</p>
+    </div>
+    <div class="sizes-grid reveal">
+      <div class="size-card">
+        <div class="size-icon">📦</div>
+        <div class="size-title">Single Pallet</div>
+        <div class="size-desc">Perfect for retailers and businesses testing our products for the first time. Low commitment, same quality.</div>
+        <div class="size-detail"><strong>Ideal for:</strong> Specialty retailers, restaurants, first-time buyers<br><strong>Min. order:</strong> 1 pallet</div>
+      </div>
+      <div class="size-card feat">
+        <div class="size-feat-tag">Most Popular</div>
+        <div class="size-icon">🚛</div>
+        <div class="size-title">LTL Shipment</div>
+        <div class="size-desc">Multiple pallets shipped together. Best balance between volume pricing and flexibility for growing distributors.</div>
+        <div class="size-detail"><strong>Ideal for:</strong> Regional distributors, mid-size retailers<br><strong>Volume:</strong> Multiple pallets per order</div>
+      </div>
+      <div class="size-card">
+        <div class="size-icon">🏭</div>
+        <div class="size-title">Full 53' Trailer</div>
+        <div class="size-desc">42,000–43,000 lbs of product. Maximum value per pound for high-volume buyers and national distributors.</div>
+        <div class="size-detail"><strong>Ideal for:</strong> National distributors, large-scale buyers<br><strong>Capacity:</strong> 42,000–43,000 lbs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="section">
+  <div class="container">
+    <div class="products-header">
+      <div><p class="tag">Our Products</p><h2 class="h2">Five Premium Species</h2></div>
+      <p class="lead" style="max-width:340px;font-size:.92rem">All species available in bulk. Custom packaging for retail available upon request.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1504280317859-837ee31d28c4?w=600&q=80" alt="Fatwood" /><span class="product-badge">Best Seller</span></div>
+        <div class="product-body"><h3 class="product-name">Fatwood</h3><p class="product-desc">Resin-rich pine sticks from Pinus Cembroides. Lights with one match, even wet. Zero additives.</p><div class="product-tags"><span class="ptag">Camping</span><span class="ptag">Fireplaces</span><span class="ptag">Retail</span></div></div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=80" alt="Oak" /></div>
+        <div class="product-body"><h3 class="product-name">Oak — Encino</h3><p class="product-desc">Dense, slow-burning hardwood with excellent heat output and mild aroma. The gold standard.</p><div class="product-tags"><span class="ptag">Restaurants</span><span class="ptag">Chimneys</span><span class="ptag">BBQ</span></div></div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1594818379946-9cc84b4a6f50?w=600&q=80" alt="Mesquite" /></div>
+        <div class="product-body"><h3 class="product-name">Mesquite</h3><p class="product-desc">Intense heat and iconic smoky flavor. The top choice for grilling and BBQ across the Southwest.</p><div class="product-tags"><span class="ptag">BBQ</span><span class="ptag">Smokehouses</span><span class="ptag">Food service</span></div></div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=600&q=80" alt="Cedar" /></div>
+        <div class="product-body"><h3 class="product-name">Cedar — Tascate</h3><p class="product-desc">Aromatic juniper cedar with a warm distinctive scent. Great for firestarters and decorative use.</p><div class="product-tags"><span class="ptag">Firestarters</span><span class="ptag">Decorative</span><span class="ptag">Aromatic</span></div></div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1501523460185-2aa5d2a0f981?w=600&q=80" alt="Walnut" /></div>
+        <div class="product-body"><h3 class="product-name">Walnut — Nogal</h3><p class="product-desc">Premium hardwood with a steady long-lasting burn and mild nutty smoke. Sought after for specialty retail.</p><div class="product-tags"><span class="ptag">Premium retail</span><span class="ptag">Specialty BBQ</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="section">
+  <div class="container">
+    <div class="video-header">
+      <p class="tag">See It in Action</p>
+      <h2 class="h2 h2w">From the Sierra Madre<br>to Your Doorstep</h2>
+      <p class="lead leadw" style="margin:0 auto">Watch how we source, process, and ship our products.</p>
+    </div>
+    <div class="video-grid reveal">
+      <div class="video-slot">
+        <span class="vslot-label">Forest & Sourcing</span>
+        <div class="video-placeholder">
+          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vslot-title">Our Sourcing Process</div>
+          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
+        </div>
+      </div>
+      <div class="video-slot">
+        <span class="vslot-label">Production</span>
+        <div class="video-placeholder">
+          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vslot-title">Processing & Quality Control</div>
+          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
+        </div>
+      </div>
+      <div class="video-slot">
+        <span class="vslot-label">Product Demo</span>
+        <div class="video-placeholder">
+          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vslot-title">Fatwood in Action</div>
+          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
+        </div>
+      </div>
+      <div class="video-slot">
+        <span class="vslot-label">Logistics</span>
+        <div class="video-placeholder">
+          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vslot-title">Loading & Delivery</div>
+          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
+        </div>
+      </div>
+    </div>
+    <p class="video-note">Videos hosted on YouTube or Vimeo embed for free — no extra cost or hosting needed.</p>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <div class="container">
+    <div class="how-header">
+      <p class="tag">How It Works</p>
+      <h2 class="h2">Simple. Direct. Reliable.</h2>
+      <p class="lead" style="margin:0 auto">No complicated import paperwork on your end. We handle everything.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Send a Quote Request</h3>
+        <p>Fill out the form with your product interest and volume. We respond within 24 hours, every time.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Receive Your Custom Quote</h3>
+        <p>We send pricing, availability, and delivery timeline. All transactions in USD through our U.S. LLC.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>We Deliver to Your Door</h3>
+        <p>From 1 pallet to a full 53' trailer — we handle logistics from Chihuahua all the way to your facility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <p class="tag">About Us</p>
+        <h2 class="h2 h2w">Rooted in the Sierra Madre</h2>
+        <p class="about-body">We are a family operation with roots in Chihuahua, Mexico, and a U.S. presence in El Paso, Texas. For over a decade we've worked directly with forest communities in the Sierra Madre Occidental to source premium hardwoods sustainably and legally.</p>
+        <p class="about-body">Selling through our U.S. LLC gives American businesses a clean, simple way to buy: domestic transactions, USD invoicing, no import headaches on your side. We handle both borders so you never have to think about it.</p>
+        <p class="about-body">Every load ships with full SEMARNAT forestry permits. We never use Methyl Bromide or any petrochemical fumigants. What you receive is 100% natural, sustainably harvested wood — nothing more, nothing less.</p>
+        <div class="about-chips">
+          <span class="chip">SEMARNAT Permits</span>
+          <span class="chip">Non-Fumigated</span>
+          <span class="chip">Sustainably Harvested</span>
+          <span class="chip">U.S. LLC</span>
+          <span class="chip">El Paso, TX</span>
+          <span class="chip">Family Operated</span>
+        </div>
+      </div>
+      <div class="about-mosaic reveal">
+        <div class="mosaic-img"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80" alt="Sierra Madre forest" /></div>
+        <div class="mosaic-img"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600&q=80" alt="Pine forest" /></div>
+        <div class="mosaic-img"><img src="https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=600&q=80" alt="Firewood" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <div style="max-width:560px;margin:0 auto 0">
+      <p class="tag">Get In Touch</p>
+      <h2 class="h2">Request a Quote</h2>
+      <p class="lead">From 1 pallet to a full trailer — tell us what you need and we'll get back to you within 24 hours.</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-intro">
+        <h3>We'd love to work with you</h3>
+        <p>Whether you're a first-time buyer or a large distributor looking to consolidate suppliers — we have the inventory and flexibility to serve your business.</p>
+        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div class="cdet-text"><strong>Email</strong>info@yourdomain.com</div></div>
+        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div class="cdet-text"><strong>Phone / WhatsApp</strong>+1 (000) 000-0000</div></div>
+        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="cdet-text"><strong>U.S. Office</strong>El Paso, Texas</div></div>
+        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="cdet-text"><strong>Production</strong>Chihuahua, México</div></div>
+      </div>
+      <div class="cform-box reveal">
+        <form id="cform" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="fg"><label>Full Name *</label><input type="text" name="name" placeholder="John Smith" required /></div>
+            <div class="fg"><label>Company</label><input type="text" name="company" placeholder="Your Company LLC" /></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Email *</label><input type="email" name="email" placeholder="john@company.com" required /></div>
+            <div class="fg"><label>Phone / WhatsApp</label><input type="tel" name="phone" placeholder="+1 (000) 000-0000" /></div>
+          </div>
+          <div class="fg">
+            <label>Product of Interest</label>
+            <select name="product">
+              <option value="">Select a product...</option>
+              <option>Fatwood Firestarters</option>
+              <option>Oak — Encino</option>
+              <option>Mesquite</option>
+              <option>Cedar — Tascate</option>
+              <option>Walnut — Nogal</option>
+              <option>Mixed / Multiple Products</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Estimated Order Size</label>
+            <select name="order_size">
+              <option value="">Select order size...</option>
+              <option>1 Pallet (testing / small order)</option>
+              <option>Multiple Pallets (LTL shipment)</option>
+              <option>Full 53' Trailer (42,000–43,000 lbs)</option>
+              <option>Not sure yet — need a quote</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message *</label><textarea name="message" placeholder="Tell us about your needs, delivery location, and any questions..." required></textarea></div>
+          <button type="submit" class="form-btn">Send Quote Request</button>
+          <p class="form-footnote">We respond within 24 hours. All transactions in USD.</p>
+        </form>
+        <div class="form-success" id="fsuccess">
+          <div class="ck"><svg width="26" height="26" fill="none" stroke="#1a8c55" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <h3>Message Sent!</h3>
+          <p>Thank you. We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#hero" class="footer-logo">Sierra<span>Fire</span> Supply</a>
+    <ul class="footer-links">
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#video">Videos</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Sierra Fire Supply LLC — El Paso, TX</p>
+  </div>
+</footer>
+
+<script>
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  const form = document.getElementById('cform');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('.form-btn');
+    btn.textContent = 'Sending...'; btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (res.ok) { form.style.display = 'none'; document.getElementById('fsuccess').style.display = 'block'; }
+      else { btn.textContent = 'Error — Try Again'; btn.disabled = false; }
+    } catch { btn.textContent = 'Error — Try Again'; btn.disabled = false; }
+  });
+</script>
+</body>
+</html>
