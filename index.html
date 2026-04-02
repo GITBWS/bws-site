@@ -31,7 +31,7 @@
     }
 
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-body); background: var(--off-white); color: var(--black); overflow-x: hidden; }
+    body { font-family: var(--font-body); background: var(--white); color: var(--black); overflow-x: hidden; }
 
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
@@ -244,7 +244,67 @@
     .product-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
     .ptag { background: var(--gray-100); color: var(--gray-600); font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: .22rem .55rem; border-radius: 4px; }
 
-    /* VIDEO */
+    /* PRODUCT DETAIL CARDS */
+    .pdetail-list { display: flex; flex-direction: column; gap: 3rem; }
+    .pdetail-card {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--gray-200);
+      transition: box-shadow .3s;
+    }
+    .pdetail-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,.09); }
+    .pdetail-hero { height: 260px; overflow: hidden; position: relative; }
+    .pdetail-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: transform .5s; }
+    .pdetail-card:hover .pdetail-hero img { transform: scale(1.03); }
+    .pdetail-body { display: grid; grid-template-columns: 1fr 340px; gap: 2.5rem; padding: 2rem; }
+    .pdetail-name { font-family: var(--font-display); font-size: 1.8rem; color: var(--black); margin-bottom: .8rem; }
+    .pdetail-desc { font-size: .95rem; color: var(--gray-600); line-height: 1.75; font-weight: 300; margin-bottom: 1.5rem; }
+    .pdetail-specs { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .spec-item { display: flex; flex-direction: column; gap: .15rem; padding: .7rem; background: var(--gray-100); border-radius: var(--radius); }
+    .spec-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--orange); }
+    .spec-val { font-size: .85rem; color: var(--black); font-weight: 500; }
+    .pdetail-side { display: flex; flex-direction: column; gap: 1rem; }
+    .pdetail-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .pdetail-img-slot { border-radius: 6px; overflow: hidden; aspect-ratio: 1; }
+    .pdetail-img-slot img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.85); transition: transform .3s; }
+    .pdetail-img-slot:hover img { transform: scale(1.08); }
+    .btn-whatsapp {
+      display: flex; align-items: center; justify-content: center; gap: .7rem;
+      background: #25D366; color: var(--white);
+      padding: .9rem 1.5rem; border-radius: var(--radius);
+      font-size: .88rem; font-weight: 600; letter-spacing: .03em;
+      text-decoration: none; transition: background .2s, transform .2s;
+      margin-top: auto;
+    }
+    .btn-whatsapp:hover { background: #20bd5a; transform: translateY(-2px); }
+    .btn-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* GALLERY */
+    #gallery { background: var(--dark); }
+    .gallery-sub { margin-bottom: 3.5rem; }
+    .gallery-sub:last-child { margin-bottom: 0; }
+    .gallery-sub-label {
+      display: flex; align-items: center; gap: .7rem;
+      font-family: var(--font-display); font-size: 1rem; color: var(--white);
+      margin-bottom: 1.25rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .gsub-icon { font-size: 1.2rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+    .gallery-img { border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; }
+    .gallery-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) saturate(1.1); transition: transform .4s, filter .4s; }
+    .gallery-img:hover img { transform: scale(1.06); filter: brightness(.95) saturate(1.2); }
+    .gallery-video-slot {
+      border-radius: 10px; overflow: hidden;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      aspect-ratio: 16/6;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .gallery-video-slot:hover { border-color: rgba(255,92,26,.5); background: rgba(255,92,26,.05); }
+
+    /* VIDEO (kept for shared styles) */
     #video { background: var(--dark); }
     .video-header { text-align: center; max-width: 580px; margin: 0 auto 3.5rem; }
     .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -342,7 +402,19 @@
     .form-success h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--black); margin-bottom: .4rem; }
     .form-success p { font-size: .88rem; color: var(--gray-600); }
 
-    /* FOOTER */
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .8s 1s ease both;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.5); }
+    .wa-float svg { width: 30px; height: 30px; }
     footer { background: var(--off-black); padding: 2.5rem 4%; }
     .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
     .footer-logo { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); text-decoration: none; }
@@ -363,7 +435,10 @@
       .about-mosaic { display: none; }
       .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
       .loc-grid, .sizes-grid { grid-template-columns: 1fr; }
-      .video-grid { grid-template-columns: 1fr; }
+      .pdetail-body { grid-template-columns: 1fr; }
+      .pdetail-imgs { grid-template-columns: repeat(3,1fr); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-video-slot { aspect-ratio: 16/9; }
       .steps { grid-template-columns: 1fr; }
       .steps::before { display: none; }
     }
@@ -384,11 +459,11 @@
 <body>
 
 <nav id="nav">
-  <a href="#hero" class="logo">Sierra<span>Fire</span> Supply</a>
+  <a href="#hero" class="logo"><img src="Logotipo_Bestworldsupplies (RGB)-04 white.png" alt="Best World Supplies" style="height:31px;width:auto;display:block;" /></a>
   <ul class="nav-links" id="nav-links">
     <li><a href="#locations">Locations</a></li>
     <li><a href="#products">Products</a></li>
-    <li><a href="#video">Videos</a></li>
+    <li><a href="#gallery">Gallery</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
   </ul>
@@ -438,7 +513,9 @@
 <div id="trust">
   <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>U.S. LLC — USD Transactions</div>
   <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>All Forest Permits in Order</div>
-  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>Non-Fumigated — 100% Natural</div>
+  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>100% Natural</div>
+  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>Heat Treatment Certified</div>
+  <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>No Chemicals Added</div>
   <div class="trust-item"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Response Within 24 Hours</div>
 </div>
 
@@ -492,7 +569,7 @@
       <div class="why-img reveal">
         <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=85" alt="Sierra Madre forest" />
         <div class="why-img-badge">
-          <div class="wib-num">10+</div>
+          <div class="wib-num">6</div>
           <div class="wib-text"><strong>Years of Operation</strong>Sierra Madre Occidental</div>
         </div>
       </div>
@@ -534,76 +611,260 @@
 <section id="products" class="section">
   <div class="container">
     <div class="products-header">
-      <div><p class="tag">Our Products</p><h2 class="h2">Five Premium Species</h2></div>
-      <p class="lead" style="max-width:340px;font-size:.92rem">All species available in bulk. Custom packaging for retail available upon request.</p>
+      <div><p class="tag">Our Products</p><h2 class="h2">Premium Wood Products</h2></div>
+      <p class="lead" style="max-width:340px;font-size:.92rem">All products available in bulk. Custom packaging for retail available upon request.</p>
     </div>
-    <div class="products-grid">
-      <div class="product-card reveal">
-        <div class="product-img"><img src="https://images.unsplash.com/photo-1504280317859-837ee31d28c4?w=600&q=80" alt="Fatwood" /><span class="product-badge">Best Seller</span></div>
-        <div class="product-body"><h3 class="product-name">Fatwood</h3><p class="product-desc">Resin-rich pine sticks from Pinus Cembroides. Lights with one match, even wet. Zero additives.</p><div class="product-tags"><span class="ptag">Camping</span><span class="ptag">Fireplaces</span><span class="ptag">Retail</span></div></div>
+    <!-- PRODUCT DETAIL CARDS -->
+    <div class="pdetail-list">
+
+      <!-- FATWOOD -->
+      <div class="pdetail-card reveal" id="product-fatwood">
+        <div class="pdetail-hero">
+          <img src="https://images.unsplash.com/photo-1504280317859-837ee31d28c4?w=1200&q=80" alt="Fatwood" />
+          <span class="product-badge">Best Seller</span>
+        </div>
+        <div class="pdetail-body">
+          <div class="pdetail-main">
+            <h3 class="pdetail-name">Fatwood Firestarters</h3>
+            <p class="pdetail-desc">Resin-rich pine sticks harvested from Pinus Cembroides stumps in the Sierra Madre Occidental. Lights with a single match — even when wet. Zero chemicals, zero additives. Nature's best firestarter.</p>
+            <div class="pdetail-specs">
+              <div class="spec-item"><span class="spec-label">Species</span><span class="spec-val">Pinus Cembroides</span></div>
+              <div class="spec-item"><span class="spec-label">Size</span><span class="spec-val">~8" sticks</span></div>
+              <div class="spec-item"><span class="spec-label">Fumigation</span><span class="spec-val">None — 100% Natural</span></div>
+              <div class="spec-item"><span class="spec-label">Certification</span><span class="spec-val">Heat Treatment HT</span></div>
+              <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-val">Bulk or custom retail bags</span></div>
+              <div class="spec-item"><span class="spec-label">Min. Order</span><span class="spec-val">1 Pallet</span></div>
+            </div>
+            <div class="product-tags" style="margin-top:1rem">
+              <span class="ptag">Camping</span><span class="ptag">Fireplaces</span><span class="ptag">Wood stoves</span><span class="ptag">Outdoor retail</span><span class="ptag">BBQ</span>
+            </div>
+          </div>
+          <div class="pdetail-side">
+            <div class="pdetail-imgs">
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1504280317859-837ee31d28c4?w=400&q=80" alt="Fatwood sticks" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=400&q=80" alt="Fatwood fire" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=400&q=80" alt="Fatwood forest" /></div>
+            </div>
+            <a href="https://wa.me/19154740582?text=Hi!%20I'm%20interested%20in%20Fatwood%20Firestarters.%20Can%20you%20send%20me%20a%20quote?" class="btn-whatsapp" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Ask About Fatwood on WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="product-card reveal">
-        <div class="product-img"><img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=80" alt="Oak" /></div>
-        <div class="product-body"><h3 class="product-name">Oak — Encino</h3><p class="product-desc">Dense, slow-burning hardwood with excellent heat output and mild aroma. The gold standard.</p><div class="product-tags"><span class="ptag">Restaurants</span><span class="ptag">Chimneys</span><span class="ptag">BBQ</span></div></div>
+
+      <!-- OAK -->
+      <div class="pdetail-card reveal" id="product-oak">
+        <div class="pdetail-hero">
+          <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=1200&q=80" alt="Oak firewood" />
+        </div>
+        <div class="pdetail-body">
+          <div class="pdetail-main">
+            <h3 class="pdetail-name">Oak — Encino</h3>
+            <p class="pdetail-desc">Dense, slow-burning hardwood with exceptional heat output and a mild pleasant aroma. The gold standard for firewood quality. Ideal for restaurants, pizzerias, and premium retail.</p>
+            <div class="pdetail-specs">
+              <div class="spec-item"><span class="spec-label">Species</span><span class="spec-val">Quercus spp. (Oak)</span></div>
+              <div class="spec-item"><span class="spec-label">BTU Output</span><span class="spec-val">High — long burn time</span></div>
+              <div class="spec-item"><span class="spec-label">Moisture</span><span class="spec-val">Kiln-dried available</span></div>
+              <div class="spec-item"><span class="spec-label">Certification</span><span class="spec-val">SEMARNAT + HT</span></div>
+              <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-val">Bulk or bundled</span></div>
+              <div class="spec-item"><span class="spec-label">Min. Order</span><span class="spec-val">1 Pallet</span></div>
+            </div>
+            <div class="product-tags" style="margin-top:1rem">
+              <span class="ptag">Restaurants</span><span class="ptag">Pizza ovens</span><span class="ptag">Chimneys</span><span class="ptag">BBQ</span><span class="ptag">Retail</span>
+            </div>
+          </div>
+          <div class="pdetail-side">
+            <div class="pdetail-imgs">
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=400&q=80" alt="Oak logs" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&q=80" alt="Oak forest" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&q=80" alt="Oak fire" /></div>
+            </div>
+            <a href="https://wa.me/19154740582?text=Hi!%20I'm%20interested%20in%20Oak%20firewood%20(Encino).%20Can%20you%20send%20me%20a%20quote?" class="btn-whatsapp" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Ask About Oak on WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="product-card reveal">
-        <div class="product-img"><img src="https://images.unsplash.com/photo-1594818379946-9cc84b4a6f50?w=600&q=80" alt="Mesquite" /></div>
-        <div class="product-body"><h3 class="product-name">Mesquite</h3><p class="product-desc">Intense heat and iconic smoky flavor. The top choice for grilling and BBQ across the Southwest.</p><div class="product-tags"><span class="ptag">BBQ</span><span class="ptag">Smokehouses</span><span class="ptag">Food service</span></div></div>
+
+      <!-- MESQUITE -->
+      <div class="pdetail-card reveal" id="product-mesquite">
+        <div class="pdetail-hero">
+          <img src="https://images.unsplash.com/photo-1594818379946-9cc84b4a6f50?w=1200&q=80" alt="Mesquite" />
+        </div>
+        <div class="pdetail-body">
+          <div class="pdetail-main">
+            <h3 class="pdetail-name">Mesquite</h3>
+            <p class="pdetail-desc">Intense heat and the iconic smoky flavor that defines Southwestern BBQ. Burns hot and fast with a bold aroma. The preferred choice for pitmasters, steakhouses, and serious grill operators.</p>
+            <div class="pdetail-specs">
+              <div class="spec-item"><span class="spec-label">Species</span><span class="spec-val">Prosopis spp.</span></div>
+              <div class="spec-item"><span class="spec-label">BTU Output</span><span class="spec-val">Very High — intense flame</span></div>
+              <div class="spec-item"><span class="spec-label">Aroma</span><span class="spec-val">Bold smoky — BBQ grade</span></div>
+              <div class="spec-item"><span class="spec-label">Certification</span><span class="spec-val">SEMARNAT + HT</span></div>
+              <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-val">Bulk or bundled</span></div>
+              <div class="spec-item"><span class="spec-label">Min. Order</span><span class="spec-val">1 Pallet</span></div>
+            </div>
+            <div class="product-tags" style="margin-top:1rem">
+              <span class="ptag">BBQ</span><span class="ptag">Steakhouses</span><span class="ptag">Smokehouses</span><span class="ptag">Food service</span><span class="ptag">Grilling</span>
+            </div>
+          </div>
+          <div class="pdetail-side">
+            <div class="pdetail-imgs">
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1594818379946-9cc84b4a6f50?w=400&q=80" alt="Mesquite wood" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="BBQ grilling" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&q=80" alt="Mesquite fire" /></div>
+            </div>
+            <a href="https://wa.me/19154740582?text=Hi!%20I'm%20interested%20in%20Mesquite%20firewood.%20Can%20you%20send%20me%20a%20quote?" class="btn-whatsapp" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Ask About Mesquite on WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="product-card reveal">
-        <div class="product-img"><img src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=600&q=80" alt="Cedar" /></div>
-        <div class="product-body"><h3 class="product-name">Cedar — Tascate</h3><p class="product-desc">Aromatic juniper cedar with a warm distinctive scent. Great for firestarters and decorative use.</p><div class="product-tags"><span class="ptag">Firestarters</span><span class="ptag">Decorative</span><span class="ptag">Aromatic</span></div></div>
+
+      <!-- CEDAR -->
+      <div class="pdetail-card reveal" id="product-cedar">
+        <div class="pdetail-hero">
+          <img src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=1200&q=80" alt="Cedar Tascate" />
+        </div>
+        <div class="pdetail-body">
+          <div class="pdetail-main">
+            <h3 class="pdetail-name">Cedar — Tascate</h3>
+            <p class="pdetail-desc">Mexican juniper cedar with a warm, distinctive aromatic scent. Burns cleanly and ignites easily. Excellent for decorative fireplaces, firestarter blends, and premium retail bundles.</p>
+            <div class="pdetail-specs">
+              <div class="spec-item"><span class="spec-label">Species</span><span class="spec-val">Juniperus deppeana</span></div>
+              <div class="spec-item"><span class="spec-label">Aroma</span><span class="spec-val">Warm cedar — distinctive</span></div>
+              <div class="spec-item"><span class="spec-label">Ignition</span><span class="spec-val">Easy — resin-rich bark</span></div>
+              <div class="spec-item"><span class="spec-label">Certification</span><span class="spec-val">SEMARNAT + HT</span></div>
+              <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-val">Bulk or decorative bundles</span></div>
+              <div class="spec-item"><span class="spec-label">Min. Order</span><span class="spec-val">1 Pallet</span></div>
+            </div>
+            <div class="product-tags" style="margin-top:1rem">
+              <span class="ptag">Firestarters</span><span class="ptag">Decorative</span><span class="ptag">Aromatic</span><span class="ptag">Retail bundles</span>
+            </div>
+          </div>
+          <div class="pdetail-side">
+            <div class="pdetail-imgs">
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=400&q=80" alt="Cedar wood" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=400&q=80" alt="Cedar forest" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=400&q=80" alt="Cedar fire" /></div>
+            </div>
+            <a href="https://wa.me/19154740582?text=Hi!%20I'm%20interested%20in%20Cedar%20(Tascate).%20Can%20you%20send%20me%20a%20quote?" class="btn-whatsapp" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Ask About Cedar on WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="product-card reveal">
-        <div class="product-img"><img src="https://images.unsplash.com/photo-1501523460185-2aa5d2a0f981?w=600&q=80" alt="Walnut" /></div>
-        <div class="product-body"><h3 class="product-name">Walnut — Nogal</h3><p class="product-desc">Premium hardwood with a steady long-lasting burn and mild nutty smoke. Sought after for specialty retail.</p><div class="product-tags"><span class="ptag">Premium retail</span><span class="ptag">Specialty BBQ</span></div></div>
+
+      <!-- WALNUT -->
+      <div class="pdetail-card reveal" id="product-walnut">
+        <div class="pdetail-hero">
+          <img src="https://images.unsplash.com/photo-1501523460185-2aa5d2a0f981?w=1200&q=80" alt="Walnut Nogal" />
+        </div>
+        <div class="pdetail-body">
+          <div class="pdetail-main">
+            <h3 class="pdetail-name">Walnut — Nogal</h3>
+            <p class="pdetail-desc">Premium hardwood with a steady, long-lasting burn and a subtle nutty smoke. Highly sought after for specialty retail, high-end restaurants, and artisan BBQ applications.</p>
+            <div class="pdetail-specs">
+              <div class="spec-item"><span class="spec-label">Species</span><span class="spec-val">Juglans spp. (Walnut)</span></div>
+              <div class="spec-item"><span class="spec-label">BTU Output</span><span class="spec-val">High — steady burn</span></div>
+              <div class="spec-item"><span class="spec-label">Aroma</span><span class="spec-val">Mild nutty smoke</span></div>
+              <div class="spec-item"><span class="spec-label">Certification</span><span class="spec-val">SEMARNAT + HT</span></div>
+              <div class="spec-item"><span class="spec-label">Packaging</span><span class="spec-val">Bulk or premium retail</span></div>
+              <div class="spec-item"><span class="spec-label">Min. Order</span><span class="spec-val">1 Pallet</span></div>
+            </div>
+            <div class="product-tags" style="margin-top:1rem">
+              <span class="ptag">Premium retail</span><span class="ptag">Specialty BBQ</span><span class="ptag">Fireplaces</span><span class="ptag">High-end restaurants</span>
+            </div>
+          </div>
+          <div class="pdetail-side">
+            <div class="pdetail-imgs">
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1501523460185-2aa5d2a0f981?w=400&q=80" alt="Walnut wood" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=400&q=80" alt="Walnut forest" /></div>
+              <div class="pdetail-img-slot"><img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&q=80" alt="Walnut fire" /></div>
+            </div>
+            <a href="https://wa.me/19154740582?text=Hi!%20I'm%20interested%20in%20Walnut%20(Nogal)%20firewood.%20Can%20you%20send%20me%20a%20quote?" class="btn-whatsapp" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Ask About Walnut on WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
+
+    </div><!-- end pdetail-list -->
   </div>
 </section>
 
-<section id="video" class="section">
+<!-- GALLERY -->
+<section id="gallery" class="section">
   <div class="container">
-    <div class="video-header">
-      <p class="tag">See It in Action</p>
-      <h2 class="h2 h2w">From the Sierra Madre<br>to Your Doorstep</h2>
-      <p class="lead leadw" style="margin:0 auto">Watch how we source, process, and ship our products.</p>
+    <div style="text-align:center;max-width:580px;margin:0 auto 4rem">
+      <p class="tag">Gallery</p>
+      <h2 class="h2 h2w">From Forest to Doorstep</h2>
+      <p class="lead leadw" style="margin:0 auto">A look at our sourcing, production, and products in action.</p>
     </div>
-    <div class="video-grid reveal">
-      <div class="video-slot">
-        <span class="vslot-label">Forest & Sourcing</span>
-        <div class="video-placeholder">
-          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Our Sourcing Process</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
-        </div>
+
+    <!-- VIDEO SUBSECTION -->
+    <div class="gallery-sub">
+      <div class="gallery-sub-label">
+        <span class="gsub-icon">▶</span>
+        <span>Product Demo — Video</span>
       </div>
-      <div class="video-slot">
-        <span class="vslot-label">Production</span>
-        <div class="video-placeholder">
-          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Processing & Quality Control</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
-        </div>
-      </div>
-      <div class="video-slot">
+      <div class="gallery-video-slot reveal">
         <span class="vslot-label">Product Demo</span>
         <div class="video-placeholder">
           <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Fatwood in Action</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
-        </div>
-      </div>
-      <div class="video-slot">
-        <span class="vslot-label">Logistics</span>
-        <div class="video-placeholder">
-          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Loading & Delivery</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
+          <div class="vslot-title">See Our Product in Action</div>
+          <div class="vslot-sub">Add your YouTube or Vimeo link here</div>
         </div>
       </div>
     </div>
-    <p class="video-note">Videos hosted on YouTube or Vimeo embed for free — no extra cost or hosting needed.</p>
+
+    <!-- FOREST & SOURCING -->
+    <div class="gallery-sub">
+      <div class="gallery-sub-label">
+        <span class="gsub-icon">🌲</span>
+        <span>Forest & Sourcing</span>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=80" alt="Sierra Madre forest" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=800&q=80" alt="Pine forest" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80" alt="Forest sourcing" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=800&q=80" alt="Tree stumps" /></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTION -->
+    <div class="gallery-sub">
+      <div class="gallery-sub-label">
+        <span class="gsub-icon">⚙️</span>
+        <span>Production</span>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1504280317859-837ee31d28c4?w=800&q=80" alt="Production" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=800&q=80" alt="Wood processing" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=800&q=80" alt="Wood stacking" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1501523460185-2aa5d2a0f981?w=800&q=80" alt="Quality control" /></div>
+      </div>
+    </div>
+
+    <!-- LOGISTICS -->
+    <div class="gallery-sub">
+      <div class="gallery-sub-label">
+        <span class="gsub-icon">🚛</span>
+        <span>Logistics</span>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1594818379946-9cc84b4a6f50?w=800&q=80" alt="Loading" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&q=80" alt="Shipping" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=80" alt="Delivery" /></div>
+        <div class="gallery-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Warehouse" /></div>
+      </div>
+    </div>
+
+    <p class="video-note">Replace placeholder images with your own photos to maximize authenticity and trust.</p>
   </div>
 </section>
 
@@ -672,9 +933,13 @@
       <div class="contact-intro">
         <h3>We'd love to work with you</h3>
         <p>Whether you're a first-time buyer or a large distributor looking to consolidate suppliers — we have the inventory and flexibility to serve your business.</p>
-        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div class="cdet-text"><strong>Email</strong>info@yourdomain.com</div></div>
-        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div class="cdet-text"><strong>Phone / WhatsApp</strong>+1 (000) 000-0000</div></div>
-        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="cdet-text"><strong>U.S. Office</strong>El Paso, Texas</div></div>
+        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div class="cdet-text"><strong>Email</strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="10797e767f50797e3d777c7f72753e6563">[email&#160;protected]</a></div></div>
+        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div class="cdet-text"><strong>Phone / WhatsApp</strong>+1 (915) 474-0582</div></div>
+        <a href="https://wa.me/19154740582?text=Hi!%20I'm%20interested%20in%20getting%20a%20quote.%20Can%20you%20help%20me?" class="btn-whatsapp" target="_blank" style="margin-top:.5rem;justify-content:flex-start;">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat with us on WhatsApp
+        </a>
+        <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="cdet-text"><strong>U.S. Office</strong>9300 Billy the Kid St #100, El Paso, Texas, 79907</div></div>
         <div class="cdet"><div class="cdet-icon"><svg fill="none" stroke="#ff5c1a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="cdet-text"><strong>Production</strong>Chihuahua, México</div></div>
       </div>
       <div class="cform-box reveal">
@@ -723,21 +988,26 @@
   </div>
 </section>
 
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/19154740582?text=Hi!%20I'm%20interested%20in%20your%20products.%20Can%20you%20help%20me?" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
 <footer>
   <div class="footer-inner">
-    <a href="#hero" class="footer-logo">Sierra<span>Fire</span> Supply</a>
+    <a href="#hero" class="footer-logo"><img src="Logotipo_Bestworldsupplies (RGB)-04 white.png" alt="Best World Supplies" style="height:40px;width:auto;display:block;" /></a>
     <ul class="footer-links">
       <li><a href="#locations">Locations</a></li>
       <li><a href="#products">Products</a></li>
-      <li><a href="#video">Videos</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <p class="footer-copy">© 2025 Sierra Fire Supply LLC — El Paso, TX</p>
+    <p class="footer-copy">© 2026 Best World Supplies LLC — El Paso, TX</p>
   </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   const ham = document.getElementById('hamburger');
   const navLinks = document.getElementById('nav-links');
   ham.addEventListener('click', () => navLinks.classList.toggle('open'));
@@ -755,10 +1025,4 @@
     btn.textContent = 'Sending...'; btn.disabled = true;
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (res.ok) { form.style.display = 'none'; document.getElementById('fsuccess').style.display = 'block'; }
-      else { btn.textContent = 'Error — Try Again'; btn.disabled = false; }
-    } catch { btn.textContent = 'Error — Try Again'; btn.disabled = false; }
-  });
-</script>
-</body>
-</html>
+      if (res.ok) { form.style.display = 'none'; document.getElementById('
