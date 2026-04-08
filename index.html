@@ -309,6 +309,13 @@
     .vslot-sub { font-size: .8rem; color: rgba(255,255,255,.35); }
     .gallery-note { text-align: center; margin-top: 2.5rem; font-size: .82rem; color: rgba(255,255,255,.2); }
 
+    .gallery-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     @media (max-width: 900px) {
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .gallery-video-slot { aspect-ratio: 16/9; }
@@ -316,7 +323,7 @@
     @media (max-width: 480px) {
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
+    
     /* HOW */
     #how { background: var(--off-white); }
     .how-header { text-align: center; max-width: 520px; margin: 0 auto 4rem; }
@@ -421,7 +428,7 @@
       .products-grid { grid-template-columns: 1fr; }
       .hero-btns { flex-direction: column; }
     }
- 
+    
   </style>
 </head>
 <body>
@@ -605,51 +612,6 @@
   </div>
 </section>
 
-<!-- <section id="video" class="section">
-  <div class="container">
-    <div class="video-header">
-      <p class="tag">See It in Action</p>
-      <h2 class="h2 h2w">From the Sierra Madre<br>to Your Doorstep</h2>
-      <p class="lead leadw" style="margin:0 auto">Watch how we source, process, and ship our products.</p>
-    </div>
-    <div class="video-grid reveal">
-      <div class="video-slot">
-        <span class="vslot-label">Forest & Sourcing</span>
-        <div class="video-placeholder">
-          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Our Sourcing Process</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
-        </div>
-      </div>
-      <div class="video-slot">
-        <span class="vslot-label">Production</span>
-        <div class="video-placeholder">
-          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Processing & Quality Control</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
-        </div>
-      </div>
-      <div class="video-slot">
-        <span class="vslot-label">Product Demo</span>
-        <div class="video-placeholder">
-          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Fatwood in Action</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
-        </div>
-      </div>
-      <div class="video-slot">
-        <span class="vslot-label">Logistics</span>
-        <div class="video-placeholder">
-          <div class="vplay"><svg fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="vslot-title">Loading & Delivery</div>
-          <div class="vslot-sub">Add your YouTube/Vimeo link here</div>
-        </div>
-      </div>
-    </div>
-    <p class="video-note">Videos hosted on YouTube or Vimeo embed for free — no extra cost or hosting needed.</p>
-  </div>
-</section> -->
-
 <section id="gallery" class="section">
   <div class="container">
 
@@ -665,7 +627,74 @@
         <span class="gsub-tag">Forest & Sourcing</span>
         <span>Where it all begins — the Sierra Madre Occidental</span>
       </div>
-      <div class="gallery-grid">
+      <div class="gallery-grid" id="grid-forest"></div>
+    </div>
+<!---
+    /*1*/<div class="gallery-img">
+      <img src="assets/oakSource-1.avif" alt="Oak sourcing" />
+    </div>
+
+    /*2*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*3*/<div class="gallery-img">
+      <img src="assets/oakSource-3.avif" alt="Oak sourcing" />
+    </div>
+
+    /*4*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*5*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*6*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*7*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*8*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*9*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*10*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*1*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*1*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+    /*1*/<div class="gallery-img">
+      <img src="assets/oakSource-2.avif" alt="Oak sourcing" />
+    </div>
+
+  </div>
+</div>
+-->
+
+    <!-- PRODUCTION -->
+    <div class="gallery-subsection reveal">
+      <div class="gallery-sub-label">
+        <span class="gsub-tag">Production</span>
+        <span>Processing, quality control and packaging</span>
+      </div>
+      <div class="gallery-grid" id="grid-production"></div>
+</div>
+<!---
         <div class="gallery-img">
           <div class="gallery-img-placeholder">
             <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -692,14 +721,17 @@
         </div>
       </div>
     </div>
+  -->
 
-    <!-- PRODUCTION -->
+    <!-- LOGISTICS -->
     <div class="gallery-subsection reveal">
       <div class="gallery-sub-label">
-        <span class="gsub-tag">Production</span>
-        <span>Processing, quality control and packaging</span>
+        <span class="gsub-tag">Logistics</span>
+        <span>Loading, shipping and delivery to your door</span>
       </div>
-      <div class="gallery-grid">
+      <div class="gallery-grid" id="grid-logistics"></div>
+    </div>
+    <!--
         <div class="gallery-img">
           <div class="gallery-img-placeholder">
             <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -743,42 +775,6 @@
         </div>
       </div>
     </div>
-
-    <!-- LOGISTICS -->
-    <div class="gallery-subsection reveal">
-      <div class="gallery-sub-label">
-        <span class="gsub-tag">Logistics</span>
-        <span>Loading, shipping and delivery to your door</span>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-img">
-          <div class="gallery-img-placeholder">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Add photo
-          </div>
-        </div>
-        <div class="gallery-img">
-          <div class="gallery-img-placeholder">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Add photo
-          </div>
-        </div>
-        <div class="gallery-img">
-          <div class="gallery-img-placeholder">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Add photo
-          </div>
-        </div>
-        <div class="gallery-img">
-          <div class="gallery-img-placeholder">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Add photo
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p class="gallery-note">Replace placeholders with your own photos — drag and drop your image files into the project folder and update the src attribute on each img tag.</p>
 
   </div>
 </section>
@@ -909,6 +905,102 @@
       else { btn.textContent = 'Error — Try Again'; btn.disabled = false; }
     } catch { btn.textContent = 'Error — Try Again'; btn.disabled = false; }
   });
+
+// ─── CONFIGURACIÓN DE GALERÍAS ───────────────────────────────
+const galleries = [
+  {
+    gridId: 'grid-forest',
+    cols: 4,          // <── cambia este número para controlar el tamaño del grid
+    images: [
+      'assets/oakSource-1.avif',
+      'assets/oakSource-2.avif',
+      'assets/oakSource-3.avif',
+      'assets/oakSource-4.webp',
+      'assets/ocoteSource-2.webp',
+      'assets/ocoteSource-9.webp',
+      'assets/ocoteSource-3.webp',
+      'assets/ocoteSource-12.webp',
+      'assets/ocoteSource-7.webp',
+      'assets/ocoteSource-8.webp',
+      'assets/ocoteSource-4.webp',
+      'assets/ocoteSource-13.webp',
+    ]
+  },
+  {
+    gridId: 'grid-production',
+    cols: 4,
+    images: [
+      'assets/oakProd-1.avif',
+      'assets/oakProd-4.avif',
+      'assets/oakProd-2.avif',
+      'assets/oakProd-3.avif',
+      'assets/ocoteProd-8.webp',
+      'assets/ocoteProd-5.webp',
+      'assets/ocoteProd-14.webp',
+      'assets/ocoteProd-3.webp',
+      'assets/ocoteProd-13.webp',
+      'assets/ocoteProd-2.webp',
+      'assets/ocoteProd-11.webp',
+      'assets/ocoteProd-4.webp',
+    ]
+  },
+  {
+    gridId: 'grid-logistics',
+    cols: 4,
+    images: [
+      'assets/oakLog-4.webp',
+      'assets/oakLog-2.webp',
+      'assets/oakLog-3.webp',
+      'assets/oakLog-1.webp',
+      'assets/ocoteLog-1.webp',
+      'assets/ocoteLog-2.webp',
+      'assets/ocoteLog-8.webp',
+      'assets/ocoteLog-5.webp',
+      'assets/ocoteLog-6.webp',
+      'assets/ocoteLog-12.webp',
+      'assets/ocoteLog-3.webp',
+      'assets/ocoteLog-11.webp',
+      'assets/ocoteLog-9.webp',
+      'assets/ocoteLog-13.webp',
+      'assets/ocoteLog-7.webp',
+      'assets/ocoteLog-10.webp',
+    ]
+  }
+];
+
+// ─── GENERADOR AUTOMÁTICO ─────────────────────────────────────
+const placeholder = `
+  <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round"
+      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828
+      0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+  </svg>
+  Add photo`;
+
+galleries.forEach(({ gridId, cols, images }) => {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+
+  // Aplica el número de columnas dinámicamente
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+  images.forEach(src => {
+    const div = document.createElement('div');
+    div.className = 'gallery-img';
+
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      div.appendChild(img);
+    } else {
+      div.innerHTML = `<div class="gallery-img-placeholder">${placeholder}</div>`;
+    }
+
+    grid.appendChild(div);
+  });
+});  
 </script>
 </body>
 </html>
